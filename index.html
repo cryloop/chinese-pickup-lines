@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇨🇵 Chinese Pickup Lines</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700&family=Poppins:wght@400;600;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        
+        h1 {
+            color: #fff;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .flag {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .chinese {
+            font-size: 2rem;
+            color: #fff;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .pinyin {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        
+        .english {
+            font-size: 0.9rem;
+            color: #ffd93d;
+            padding: 10px 20px;
+            background: rgba(255, 217, 61, 0.1);
+            border-radius: 10px;
+        }
+        
+        .btn-generate {
+            padding: 18px 40px;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .btn-generate:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
+        }
+        
+        .copy-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        
+        .copy-btn.copied {
+            background: #6bcb77;
+            color: #fff;
+            border-color: #6bcb77;
+        }
+        
+        footer {
+            margin-top: 30px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.75rem;
+        }
+        
+        .category {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .cat-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            color: #fff;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .cat-btn:hover, .cat-btn.active {
+            background: rgba(255, 107, 107, 0.3);
+            border-color: #ff6b6b;
+        }
+        
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="flag">🇨🇳💕</div>
+        <h1>Chinese Pickup Lines</h1>
+        <p class="subtitle">Click generate for a flirty line in Mandarin 🇨🇳</p>
+        
+        <div class="category">
+            <button class="cat-btn active" data-cat="all">All</button>
+            <button class="cat-btn" data-cat="smooth">Smooth 🌹</button>
+            <button class="cat-btn" data-cat="cheesy">Cheesy 🧀</button>
+            <button class="cat-btn" data-cat="cringe">Cringe 💀</button>
+        </div>
+        
+        <div class="card">
+            <div class="chinese" id="chinese">点击生成按钮 💕</div>
+            <div class="pinyin" id="pinyin">Click the generate button</div>
+            <div class="english" id="english">Click generate!</div>
+        </div>
+        
+        <button class="btn-generate" onclick="generateLine()">🔥 GENERATE</button>
+        
+        <button class="copy-btn" onclick="copyLine()">📋 Copy to Clipboard</button>
+        
+        <footer>
+            Made with 💕 for Luca
+        </footer>
+    </div>
+    
+    <script>
+        const pickupLines = {
+            smooth: [
+                { chinese: "我想和你一起看星星", pinyin: "Wǒ xiǎng hé nǐ yīqǐ kàn xīngxīng", english: "I want to watch the stars with you" },
+                { chinese: "你是我见过最美的风景", pinyin: "Nǐ shì wǒ jiànguò zuì měi de fēngjǐng", english: "You're the most beautiful sight I've ever seen" },
+                { chinese: "我的心只为你跳动", pinyin: "Wǒ de xīn zhǐ wèi nǐ tiàodòng", english: "My heart only beats for you" },
+                { chinese: "遇见你是我最美的意外", pinyin: "Yùjiàn nǐ shì wǒ zuì měi de yìwài", english: "Meeting you was my most beautiful surprise" },
+                { chinese: "我想和你一起慢慢变老", pinyin: "Wǒ xiǎng hé nǐ yīqǐ mànmàn biànlǎo", english: "I want to grow old slowly with you" },
+                { chinese: "你的笑容比春天的花还美", pinyin: "Nǐ de xiàorong bǐ chūntiān de huā hái měi", english: "Your smile is more beautiful than spring flowers" },
+                { chinese: "我可能不喜欢冬天，但我喜欢你的怀抱", pinyin: "Wǒ kěnéng bù xǐhuan dōngtiān, dàn wǒ xǐhuan nǐ de huáibào", english: "I may not like winter, but I love your embrace" },
+                { chinese: "你是我心中的唯一", pinyin: "Nǐ shì wǒ xīnzhōng de wéiyī", english: "You're the one in my heart" },
+                { chinese: "我想把最好的都给你", pinyin: "Wǒ xiǎng bǎ zuì hǎo de dōu gěi nǐ", english: "I want to give you the best" },
+                { chinese: "和你在一起的每分每秒都很珍贵", pinyin: hé nǐ zài yīqǐ de měi fēn měi miǎo dōu hěn zhēnguì, english: "Every moment with you is precious" }
+            ],
+            cheesy: [
+                { chinese: "你是我的菜", pinyin: "Nǐ shì wǒ de cài", english: "You're my type (you're my dish)" },
+                { chinese: "我想偷走你的心", pinyin: "Wǒ xiǎng tōu zǒu nǐ de xīn", english: "I want to steal your heart" },
+                { chinese: "你有地图吗? 我在你的眼神里迷路了", pinyin: "Nǐ yǒu dìtú ma? Wǒ zài nǐ de yǎnshéngǐ mílù le", english: "Do you have a map? I got lost in your eyes" },
+                { chinese: "我的手机坏了, 能不能帮你打电话?", pinyin: "Wǒ de shǒujī huài le, néng bù néng bāng nǐ dǎ diànhuà?", english: "My phone is broken, can I call you?" },
+                { chinese: "你是wifi吗? 因为我能感受到我们的连接", pinyin: "Nǐ shì wifi ma? Yīnwǒ néng gǎnshòu dào wǒmen de liánjiē", english: "Are you WiFi? Because I can feel our connection" },
+                { chinese: "我不怕吃苦, 只要和你在一起", pinyin: "Wǒ bù pà chī kǔ, zhǐyào hé nǐ zài yīqǐ", english: "I'm not afraid of hardship, as long as I'm with you" },
+                { chinese: "你的名字很好听, 我的名字更好听, 我叫老公", pinyin: "Nǐ de míngzi hěn hǎotīng, wǒ de míngzi gèng hǎotīng, wǒ jiào lǎogōng", english: "Your name sounds nice, mine sounds better - I'm called hubby" },
+                { chinese: "我想把你的照片设成屏保, 天天看你", pinyin: "Wǒ xiǎng bǎ nǐ de zhàopiàn shèchéng píngbǎo, tiāntiān kàn nǐ", english: "I want to set your photo as my lockscreen to see you every day" }
+            ],
+            cringe: [
+                { chinese: "我妈妈问我为什么跪着敲键盘", pinyin: "Wǒ māma wèn wǒ wèishénme guìzhe qiāo jiǎnpán", english: "My mom asked why I'm kneeling while typing" },
+                { chinese: "你的朋友圈我翻了100遍, 终于找到你单身的证据", pinyin: "Nǐ de péngyǒuquān wǒ fānle 100 biàn, zhōngyú zhǎodào nǐ dānshēn de zhèngjù", english: "I scrolled your WeChat moments 100 times to find proof you're single" },
+                { chinese: "我想和你一起喝奶茶, 然后...然后喝交杯酒", pinyin: "Wǒ xiǎng hé nǐ yīqǐ hē nǎichá, ránhòu... ránhòu hē jiāobēijiǔ", english: "I want to drink milk tea with you, then... then drink the wedding cup wine" },
+                { chinese: "我可以把你备注成'我的小心肝'吗?", pinyin: "Wǒ kěyǐ bǎ nǐ bèizhù chéng 'wǒ de xiǎoxīngān' ma?", english: "Can I save you as 'my little sweetheart'?" },
+                { chinese: "今天风和日丽, 适合我们结婚", pinyin: "Jīntiān fēng hé rì lì, shìhé wǒmen jiéhūn", english: "Today is beautiful weather, perfect for us to get married" }
+            ]
+        };
+        
+        let currentCategory = 'all';
+        let currentLine = null;
+        
+        // Add click handlers to category buttons
+        document.querySelectorAll('.cat-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.dataset.cat;
+            });
+        });
+        
+        function generateLine() {
+            let lines = [];
+            
+            if (currentCategory === 'all') {
+                lines = [...pickupLines.smooth, ...pickupLines.cheesy, ...pickupLines.cringe];
+            } else {
+                lines = pickupLines[currentCategory];
+            }
+            
+            const randomLine = lines[Math.floor(Math.random() * lines.length)];
+            currentLine = randomLine;
+            
+            document.getElementById('chinese').textContent = randomLine.chinese;
+            document.getElementById('pinyin').textContent = randomLine.pinyin;
+            document.getElementById('english').textContent = randomLine.english;
+            
+            // Animation
+            const card = document.querySelector('.card');
+            card.style.transform = 'scale(0.95)';
+            setTimeout(() => card.style.transform = 'scale(1)', 100);
+        }
+        
+        function copyLine() {
+            if (!currentLine) {
+                alert('Generate a line first! 💕');
+                return;
+            }
+            
+            const textToCopy = `${currentLine.chinese}\n${currentLine.pinyin}\n${currentLine.english}`;
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.textContent = '✅ Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = '📋 Copy to Clipboard';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+    </script>
+</body>
+</html>
